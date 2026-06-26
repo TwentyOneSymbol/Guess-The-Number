@@ -52,10 +52,10 @@ int main() {
         Attempts++;
 
         if (ProposedNumber > Guess) {
-            centerText("Guessed number is higher.", consoleX);
+            centerText("Proposed number is higher.", consoleX);
         }
         else if (ProposedNumber < Guess) {
-            centerText("Guessed number is lower.", consoleX);
+            centerText("Proposed number is lower.", consoleX);
         }
         else {
             centerText(std::format("\033[92mYou guessed it! Attempts: {} || The number was: {}\033[0m", Attempts, Guessed), consoleX);
