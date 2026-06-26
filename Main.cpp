@@ -1,4 +1,5 @@
-﻿#include <windows.h>
+﻿// clang-format off
+#include <windows.h>
 #include <iostream>
 #include <cstdlib>
 #include <format>
@@ -15,7 +16,7 @@ int main() {
     CONSOLE_SCREEN_BUFFER_INFO consoleInfo;
 
     int maxNumber = 100, minNumber = 1;
-    int Guessed = rand() % maxNumber + minNumber;
+    int ProposedNumber = rand() % maxNumber + minNumber;
 
     int Attempts = 0;
     int Guess = 0;
@@ -23,9 +24,9 @@ int main() {
     int consoleX;
     if (GetConsoleScreenBufferInfo(hConsole, &consoleInfo)) consoleX = consoleInfo.dwSize.X;
 
-    centerText(std::format("I've guessed a number from {} to {}. Try to guess it!", minNumber, maxNumber), consoleX);
+    centerText(std::format("I've proposed a number from {} to {}. Try to guess it!", minNumber, maxNumber), consoleX);
 
-    while (Guessed != Guess) {
+    while (ProposedNumber != Guess) {
         std::cout << std::string((consoleX - std::string("You're saying: ").length()) / 2, ' ') << "You're saying: ";
 
         if (!(std::cin >> Guess)) {
@@ -51,10 +52,10 @@ int main() {
 
         Attempts++;
 
-        if (Guessed > Guess) {
+        if (ProposedNumber > Guess) {
             centerText("Guessed number is higher.", consoleX);
         }
-        else if (Guessed < Guess) {
+        else if (ProposedNumber < Guess) {
             centerText("Guessed number is lower.", consoleX);
         }
         else {
