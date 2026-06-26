@@ -1,5 +1,4 @@
-﻿// clang-format off
-#include <windows.h>
+﻿#include <windows.h>
 #include <iostream>
 #include <cstdlib>
 #include <format>
